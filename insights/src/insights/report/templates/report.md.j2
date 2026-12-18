@@ -1,0 +1,88 @@
+# {{ report.brief.product | md }} — {{ report.brief.target_region | md }}
+
+{% if report.fixture %}
+**SYNTHETIC OFFLINE FIXTURE — not real market research.**
+
+{% endif %}
+## Executive summary
+
+{% for item in report.executive_summary %}
+- {{ item.text | md }} {% for id in item.evidence_ids %}[E{{ id }}](#e{{ id }}) {% endfor %}
+
+{% else %}
+Insufficient verified evidence to recommend an action.
+
+{% endfor %}
+{% for kind, title in [('trend', 'Emerging trends'), ('competitor', 'Competitor landscape'), ('pain_point', 'Customer pain points')] %}
+## {{ title }}
+
+| Finding | Evidence-backed assessment | Confidence | Sources |
+| --- | --- | --- | --- |
+{% for f in report.findings if f.kind == kind %}
+| {{ f.title | md }} | {{ f.summary | md }} | {{ f.confidence_label }} ({{ '%.4f'|format(f.confidence_score) }}) | {% for id in f.evidence_ids %}[E{{ id }}](#e{{ id }}) {% endfor %} |
+{% endfor %}
+
+{% endfor %}
+## Market / demand signals
+
+{% for signal in report.demand_signals %}
+- {{ signal.description | md }}: {{ signal.statistics | statistics | md }} {% for id in signal.evidence_ids %}[E{{ id }}](#e{{ id }}) {% endfor %}
+
+{% else %}
+No usable numeric demand series was available. No market-size estimate is inferred.
+
+{% endfor %}
+## Opportunity areas
+
+{% for f in report.findings if f.kind == 'opportunity' %}
+### {{ loop.index }}. {{ f.title | md }}
+
+{{ f.summary | md }} {% for id in f.evidence_ids %}[E{{ id }}](#e{{ id }}) {% endfor %}
+
+Confidence: **{{ f.confidence_label }}** ({{ '%.4f'|format(f.confidence_score) }}).
+
+{% if f.risks %}
+Risks: {{ f.risks | md }} {% for id in f.evidence_ids %}[E{{ id }}](#e{{ id }}) {% endfor %}
+
+{% else %}
+Risks: not established by the collected evidence.
+
+{% endif %}
+{% endfor %}
+## Regulatory / market considerations
+
+{% for item in report.regulatory_notes %}
+- {{ item.text | md }} {% for id in item.evidence_ids %}[E{{ id }}](#e{{ id }}) {% endfor %} (Not legal advice.)
+
+{% else %}
+No supported regulatory conclusions were established for this region. Not legal advice.
+
+{% endfor %}
+## Evidence appendix
+
+{% for e in report.evidence %}
+### E{{ e.id }}
+
+> {{ e.quote | md }}
+
+[{{ e.title | md }}]({{ e.url | safe_link }}) — {{ e.published_at or 'Date unknown' }} — tier {{ e.tier }} — {{ e.source_kind }}.
+
+{% endfor %}
+## Method, limitations, and run cost
+
+{{ report.method }}
+
+Document counts describe this collected sample, not market-wide demand. Language filtering uses a conservative English heuristic. Unknown dates reduce confidence. Sources may share underlying reporting despite having different domains.
+
+{% for f in report.findings if f.notes %}
+- {{ f.title | md }}: {{ f.notes | md }} {% for id in f.evidence_ids %}[E{{ id }}](#e{{ id }}) {% endfor %}
+
+{% endfor %}
+{% for warning in report.warnings %}
+- {{ warning | md }}
+
+{% endfor %}
+Recorded run cost (including conservative reservations): **${{ '%.6f' | format(report.cost.cost_usd) }}**.
+Input token allowance used: {{ report.cost.tokens_in }}; output: {{ report.cost.tokens_out }}.
+BigQuery, if enabled, is reserved against the same USD cap and also has a bytes-scanned cap.
+Run ID: {{ report.run_id }}.

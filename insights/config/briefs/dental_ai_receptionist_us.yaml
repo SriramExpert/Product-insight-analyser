@@ -1,0 +1,12 @@
+{
+  "name": "dental_ai_receptionist_us",
+  "product": "AI receptionist / virtual front-desk for dental clinics",
+  "industry": "dental",
+  "target_region": "US",
+  "goal": "Identify emerging opportunities and unmet needs",
+  "competitor_seeds": [],
+  "subreddits_hint": ["dentistry", "dentalhygiene", "smallbusiness"],
+  "public_data_urls": [],
+  "max_age_months": 24,
+  "budget": {"max_usd": 1.0, "max_docs": 400}
+}

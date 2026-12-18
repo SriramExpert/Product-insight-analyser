@@ -1,0 +1,22 @@
+{
+  "max_docs_per_source": 80,
+  "max_total_docs": 400,
+  "max_tokens_per_run": 200000,
+  "max_input_tokens": 24000,
+  "max_output_tokens": 2500,
+  "max_usd_per_run": 1.0,
+  "min_document_chars": 120,
+  "chunk_tokens": 320,
+  "chunk_overlap": 40,
+  "cache_ttl_hours": 24,
+  "max_loops": 1,
+  "min_verified_findings": 4,
+  "embedding_dim": 768,
+  "use_pro": false,
+  "dynamic_pages": false,
+  "rss_feeds": [],
+  "trends_provider": "disabled",
+  "trends_endpoint": null,
+  "pricing": {},
+  "confidence_weights": {"source_count": 0.30, "tier": 0.25, "recency": 0.20, "entailment": 0.15, "types": 0.10}
+}
